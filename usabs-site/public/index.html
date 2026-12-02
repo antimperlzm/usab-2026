@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>USABS 2026: Company Profile Cards</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mu:#6b6a64;--bd:#e2e0d8;--ac:#8a2d1f;--ok:#2f6b3f;--wr:#9a6a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#201f1d;--tx:#ecebe6;--mu:#9a988f;--bd:#34332f;--ac:#e08a78;--ok:#7bc08c;--wr:#e0b34f}}
+:root[data-theme="dark"]{--bg:#161615;--card:#201f1d;--tx:#ecebe6;--mu:#9a988f;--bd:#34332f;--ac:#e08a78;--ok:#7bc08c;--wr:#e0b34f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:0 0 6px}
+.sub{color:var(--mu);font-size:14px;margin:0 0 18px}
+.note{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--wr);padding:12px 14px;border-radius:6px;font-size:13.5px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px}
+.card h2{font-size:19px;margin:0}
+.role{font:600 11px/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);margin:2px 0 10px}
+.row{margin:8px 0 0;font-size:13.5px}
+.row b{font:700 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--ac);display:block}
+.src{margin-top:10px;font:12px system-ui,sans-serif;color:var(--mu);border-top:1px solid var(--bd);padding-top:8px}
+.tag{font:700 11px system-ui,sans-serif;padding:2px 7px;border-radius:99px;border:1px solid var(--bd);margin-left:6px;vertical-align:middle}
+.hi{color:var(--ac)}.lo{color:var(--ok)}.md{color:var(--wr)}
+h3{margin:28px 0 8px;font-size:16px}
+p.small{font-size:13.5px;color:var(--mu)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.chip{font:600 12px system-ui,sans-serif;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:5px 11px;border-radius:99px;cursor:pointer}
+.chip.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.chip[disabled]{opacity:.6;cursor:default}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+th,td{border-bottom:1px solid var(--bd);padding:8px;text-align:left;vertical-align:top}
+th{font:700 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--ac)}
+ul.tight{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+ul.tight li{margin:4px 0}
+.row.colonial{border-left:3px solid var(--wr);padding-left:8px}
+h3.sec{font-size:19px;margin:34px 0 6px;padding-top:10px;border-top:2px solid var(--ac)}
+.cty{font:600 10px system-ui,sans-serif;letter-spacing:.04em;color:var(--mu);margin-left:6px;vertical-align:middle}
+.status{font:600 14px system-ui,sans-serif;color:var(--mu);padding:14px 0}
+.status.err{color:var(--ac)}
+.count{font:600 13px system-ui,sans-serif;color:var(--mu)}
+.cty{text-transform:uppercase}
+:root{--link:#1a56db}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--link:#8ab4ff}}
+:root[data-theme="dark"]{--link:#8ab4ff}
+a.inline-source{color:var(--link);text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+<h1>2026 U.S.–Africa Business Summit: Company Profile Cards</h1>
+<p class="sub">Dec 6–9, 2026 · Port Louis, Mauritius · Focus: antitrust/monopoly, ethics, labour conditions, Israel and military ties</p>
+<div class="note"><b>How to read this.</b> Items are <i>allegations, lawsuits or documented business relationships</i> drawn from news reports, court coverage and advocacy groups, not findings of wrongdoing unless stated. Company denials and case outcomes are noted where found. Advocacy sources (e.g. PETA, BDS-aligned outlets) are labelled as such. “Nothing found” means nothing surfaced in the searches carried out, not that nothing exists. Verify against primary sources before relying on any item.</div>
+
+<div id="status" class="status" role="status" aria-live="polite">Loading company profiles...</div>
+
+<section id="sec-us" hidden>
+<h3 class="sec">United States companies <span class="count" id="n-us"></span></h3>
+<p class="small">Headquartered or incorporated in the US, including global brands and their African operations.</p>
+<div class="grid company-grid" id="grid-us"></div>
+</section>
+
+<section id="sec-mu" hidden>
+<h3 class="sec">Mauritian companies <span class="count" id="n-mu"></span></h3>
+<p class="small">Mauritius-based groups, banks and utilities, including state-linked institutions.</p>
+<div class="grid company-grid" id="grid-mu"></div>
+</section>
+
+<section id="sec-other" hidden>
+<h3 class="sec">Other companies <span class="count" id="n-other"></span></h3>
+<p class="small">UK-based global networks and banks, South African banks, Swiss and German pharma, a Nigerian group and a global law firm. No French company is carded yet. France appears through Orange S.A. (formerly France Telecom), which holds 40% of Mauritius Telecom, through Jeune Afrique and The Africa Report (media), and through Proparco, the French development-finance arm, which Oxfam names among funders of for-profit hospitals and which a COMESA filing describes as a stakeholder in CIEL’s healthcare unit (its stake could not be reconciled with CIEL’s own chart).</p>
+<div class="grid company-grid" id="grid-other"></div>
+</section>
+
+<h3>Media partners: who is covering the summit, and on what terms</h3>
+<p class="small">The 2026 sponsors page lists AllAfrica as a Silver sponsor and 12 media partners: Africa Capital Digest, African Business Magazine, Bloomberg, Business Traveler Africa, CNBC Africa, Global Investor, Good Morning Washington, Jeune Afrique, Pan African Visions Magazine, Platform Africa, Semafor and The Africa Report. A media partnership is a commercial relationship; it doesn’t by itself dictate coverage. These notes cover ownership, business model and documented facts, not a verdict on bias. Rating sites such as MBFC are third-party opinions.</p>
+<div class="grid">
+<article class="card"><h2>Bloomberg</h2><div class="role">Financial news · USA</div>
+<div class="row"><b>Editorial line</b>Markets and business news for investors. Notably, Bloomberg’s Jan 2025 investigation into IFC-funded hospitals (including CIEL’s C-Care IHK in Uganda) was critical of a company that sponsors this summit, so partner status didn’t prevent critical reporting.</div></article>
+<article class="card"><h2>CNBC Africa</h2><div class="role">Business TV · pan-African</div>
+<div class="row"><b>Editorial line</b>Describes itself as a pan-African business and financial news network (5 hours of daily African content, 48 countries). It has been a summit media partner in 2024 and 2025 as well. Business-and-markets framing; Its ownership has not been researched.</div></article>
+<article class="card"><h2>Jeune Afrique and The Africa Report</h2><div class="role">Politics and business · France</div>
+<div class="row"><b>Editorial line</b>Paris-based, owned and run by the Ben Yahmed family. The group also runs the Africa CEO Forum, so it has its own business-events interests. Jeune Afrique was founded in Tunis in 1960 by a Tunisian former information minister, and its sale was banned in Burkina Faso in 2023 over articles the military said discredited it (CPJ called it censorship). MBFC rates The Africa Report left-centre, high credibility.</div></article>
+<article class="card"><h2>AllAfrica</h2><div class="role">News aggregator and wire · Silver sponsor</div>
+<div class="row"><b>Editorial line</b>It both sponsors the summit and republishes Corporate Council on Africa (CCA) material under a “Premium Partner” label, so some summit coverage on the site is the organiser’s own content. Check the label before treating a piece as independent reporting.</div></article>
+<article class="card"><h2>Platform Africa and Good Morning Washington</h2><div class="role">Trade site and TV segment</div>
+<div class="row"><b>Editorial line</b>Platform Africa ran a summit-promotional piece (Nov 16, 2026) on the energy sessions, including the gas roundtable; it is unclear whether it was paid. WJLA’s Good Morning Washington segment on the summit is labelled “Sponsored.”</div></article>
+<article class="card"><h2>Others</h2><div class="role">Not researched</div>
+<div class="row"><b>Editorial line</b>Semafor, African Business Magazine, Africa Capital Digest, Business Traveler Africa, Global Investor and Pan African Visions Magazine are listed as partners; Their ownership and editorial lines have not been looked into yet.</div></article>
+</div>
+
+<h3>Panels, themes and industries: what the agenda is selling</h3>
+<p class="small">Based on the public agenda (about 32 content sessions, plus ceremonies, breaks and a golf day) and the speaker lists of the four session pages opened: aviation, health plenary, energy dialogue and the Near East corridor panel. For other sessions, the speakers were not checked. Sponsors appearing in sessions about their own industries is normal at trade summits and not evidence of wrongdoing; the table shows where those overlaps sit.</p>
+<div class="scroll"><table>
+<thead><tr><th>Theme</th><th>Sessions</th><th>Who’s positioned there</th><th>Framing to notice</th></tr></thead>
+<tbody>
+<tr><td>Energy and gas</td><td>Energy Future dialogue (Dec 7); gas roundtable, by invitation (Dec 7) and a nuclear panel (Dec 8), both in another agenda listing; Industrialization panel</td><td>Chevron (Diamond sponsor), ExxonMobil (Bronze, not researched); dialogue speakers from Sun Africa, MCB, NLM, AfricaGlobal Schaffer; GE Vernova among speakers</td><td>Gas is described as a “critical bridge” of the energy transition, not a detour, and new exploration as essential.</td></tr>
+<tr><td>Aviation</td><td>Open Skies, Open Markets (Dec 8)</td><td>Boeing Africa, KPMG, Air Mauritius, African Business Stories</td><td>The case rests on Boeing’s own forecast (6% yearly growth, 1,200+ new aircraft) and calls for financing so African carriers can buy aircraft. The manufacturer is both source and panellist.</td></tr>
+<tr><td>Health</td><td>Business of Health plenary; Harmonization Dividend panel; invite-only healthcare investment roundtable</td><td>Roche Kenya, US Pharmacopeia, Sand Technologies, EALI Access, Botswana’s health minister; Bayer, Novartis, Charles River, Bioculture and CIEL’s C-Care in the sponsor and speaker lists</td><td>A $259B market by 2030; ties to the US “America First Global Health Strategy,” which promotes American health innovation; a unified African regulatory market is pitched as a “dividend.”</td></tr>
+<tr><td>Payments and digital</td><td>Money in Motion; Africa’s Digital Single Market; AI Frontier; Digital Deal Room (invite-only)</td><td>Visa (5 speakers), Amazon Web Services, Citi, Standard Bank, Absa, Sand Technologies (session assignments not checked)</td><td>Interpretation: unified payment and digital rules tend to favour networks and platforms already at scale.</td></tr>
+<tr><td>Minerals and infrastructure</td><td>Critical Minerals dialogue; Strategic Infrastructure working group (invite-only); opening plenary</td><td>Jean Boulle Group (mining), Acrow Bridge (speaks in the opening plenary), KPMG, Chevron</td><td>The opening plenary presents the US and Africa as strategic partners amid supply-chain “reconfiguration.”</td></tr>
+<tr><td>Trade policy and US access</td><td>Future of US-Africa Trade plenary; Promise to Practice roundtable (invite-only); Doing Business with the US Government; closing plenary</td><td>US officials, development finance institutions, sponsor CEOs</td><td>The goal is converting commitments into deal flow, with some roundtables closed to the public.</td></tr>
+<tr><td>Capital corridors</td><td>Triangle of Opportunity (US–Africa–Near East); Africa as Investor; Beyond the Buzz</td><td>Mauritius’s junior finance minister, Vision Invest, MADU, Tri-Pro Administrators</td><td>The description centres Gulf sovereign wealth funds and logistics hubs; it doesn’t mention Israel.</td></tr>
+<tr><td>Country pitches</td><td>Invest in Mauritius; Invest in Côte d’Ivoire; Invest in Cameroon (twice)</td><td>Host and guest governments</td><td>Mauritius is pitched as a financial gateway with an extensive tax-treaty network.</td></tr>
+<tr><td>Other</td><td>Blue Frontier; Agri-Food; Tourism and Hospitality; Sports, Media and Entertainment; Women; Talent; Fragile Markets</td><td>Not checked (Hilton and Live Nation are plausible fits, unconfirmed)</td><td>—</td></tr>
+</tbody></table></div>
+<ul class="tight">
+<li><b>Pattern 1:</b> sessions are explicitly framed around US commercial and policy interests, not just African development goals.</li>
+<li><b>Pattern 2:</b> in aviation, gas and health, the industries that fund the summit also help define the market problem and the solution.</li>
+<li><b>Pattern 3:</b> at least four roundtables are by invitation only, with no public speaker lists, where deal structures get discussed.</li>
+</ul>
+
+<h3>Not yet researched</h3>
+<p class="small"><b>Sponsors:</b> Mauritius Finance, NGSER, AllAfrica, Mauritius Sugar Syndicate, Trade &amp; Development Bank. <b>Media partners:</b> Bloomberg, CNBC Africa, Semafor, Jeune Afrique, The Africa Report and others. <b>Large speaker orgs:</b> IFC (an investor in C-Care; see CIEL), U.S. Pharmacopeia, Air Mauritius, Emtel and more. <b>Unconfirmed:</b> Pfizer, Johnson &amp; Johnson, Merck and Abbott were listed as summit participants in a supplied document, but this could not be confirmed, so they have no cards. <b>Labour conditions</b> not yet searched for: Visa, Citi, Standard Bank, Absa, Standard Chartered, Charles River, Live Nation, Bayer, Deloitte, Jean Boulle Group, Acrow and Bioculture.</p>
+</main>
+<script>
+(function(){
+var ENDPOINT='/.netlify/functions/get-companies';
+var status=document.getElementById('status');
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function has(v){return v!==null&&v!==undefined&&String(v).trim()!=='';}
+
+/* Converts Markdown links [label](https://...) inside a text field into
+   (<a href="..." target="_blank" rel="noopener noreferrer" class="inline-source">label</a>).
+   Text is HTML-escaped first, and only http(s) URLs become links. */
+function formatSources(text){
+  if(!has(text))return '';
+  return esc(String(text).trim())
+    .replace(/\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/g,function(m,label,url){
+      return '(<a href="'+url+'" target="_blank" rel="noopener noreferrer" class="inline-source">'+label+'</a>)';
+    })
+    .replace(/\r?\n/g,'<br>');
+}
+
+var ROWS=[['Antitrust','Antitrust / monopoly'],['Ethics','Ethics'],['IsraelTies','Israel ties'],['MilitaryTies','Military ties'],['Labour','Labour conditions'],['OtherNotes','Other notes']];
+
+function bucket(c){
+  var k=String(c.Country||'').trim().toLowerCase();
+  if(/mauritius/.test(k))return 'mu';
+  if(/^(us|usa|u\.s\.|united states)(\b|$)/.test(k))return 'us';
+  return 'other';
+}
+
+function renderCard(c){
+  var tier=/diamond|platinum/i.test(String(c.Role||''))?'hi':'md';
+  var html='<article class="card"><h2>'+(formatSources(c.Name)||'Unnamed company');
+  if(has(c.Role))html+=' <span class="tag '+tier+'">'+formatSources(c.Role)+'</span>';
+  if(has(c.Country))html+='<span class="cty">'+formatSources(c.Country)+'</span>';
+  html+='</h2>';
+  var meta=[c.Sector,c.Country].filter(has).map(formatSources).join(' \u00b7 ');
+  if(meta)html+='<div class="role">'+meta+'</div>';
+  ROWS.forEach(function(r){
+    if(has(c[r[0]]))html+='<div class="row"><b>'+r[1]+'</b>'+formatSources(c[r[0]])+'</div>';
+  });
+  if(has(c.Sources))html+='<div class="src">Sources: '+formatSources(c.Sources)+'</div>';
+  return html+'</article>';
+}
+
+function render(list){
+  var groups={us:[],mu:[],other:[]};
+  list=list.slice().sort(function(a,b){return (parseFloat(a.Order)||1e9)-(parseFloat(b.Order)||1e9);});
+  list.forEach(function(c){groups[bucket(c)].push(c);});
+  ['us','mu','other'].forEach(function(k){
+    var sec=document.getElementById('sec-'+k);
+    if(!groups[k].length){sec.hidden=true;return;}
+    document.getElementById('grid-'+k).innerHTML=groups[k].map(renderCard).join('');
+    document.getElementById('n-'+k).textContent='('+groups[k].length+')';
+    sec.hidden=false;
+  });
+  status.hidden=true;
+}
+
+fetch(ENDPOINT)
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+  .then(function(data){
+    if(!Array.isArray(data))throw new Error('Unexpected response format');
+    if(!data.length){status.textContent='No company profiles found.';return;}
+    render(data);
+  })
+  .catch(function(err){
+    status.className='status err';
+    status.textContent='Could not load company profiles. Please try again later.';
+    if(window.console)console.error('get-companies failed:',err);
+  });
+})();
+</script>
+</body>
+</html>
